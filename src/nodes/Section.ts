@@ -14,6 +14,11 @@ export class Section implements DocNode {
   }
 
   render(): string {
-    // TODO: Implement the render method
+    const heading = this.renderer.renderHeader(this.level, this.title);
+    let content = '';
+    for (const child of this.children) {
+      content += '\n' + child.render();
+    }
+    return `${heading}${content}`;
   }
 }
